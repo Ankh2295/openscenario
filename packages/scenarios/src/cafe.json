@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "neighborhood-cafe",
+  "title": "30 Days, One Café",
+  "description": "A little corner café, a modest runway, and a neighborhood waiting to get to know you. Make the everyday decisions that keep a small business alive.",
+  "currency": "USD",
+  "durationDays": 30,
+  "startingCashCents": 180000,
+  "startingReputation": 60,
+  "dailyRentCents": 3000,
+  "staffWageCents": 4800,
+  "capacityPerStaff": 50,
+  "defaultStaff": 2,
+  "maxStaff": 4,
+  "demandVariance": 0.12,
+  "products": [
+    {
+      "id": "coffee",
+      "name": "House coffee",
+      "unitCostCents": 125,
+      "basePriceCents": 450,
+      "minPriceCents": 200,
+      "maxPriceCents": 900,
+      "baseDemand": 48,
+      "elasticity": 1.25,
+      "defaultStock": 60
+    },
+    {
+      "id": "pastry",
+      "name": "Butter croissant",
+      "unitCostCents": 150,
+      "basePriceCents": 425,
+      "minPriceCents": 200,
+      "maxPriceCents": 850,
+      "baseDemand": 28,
+      "elasticity": 1.1,
+      "defaultStock": 32
+    }
+  ],
+  "events": [
+    {
+      "id": "clear-skies",
+      "title": "A little sunshine goes a long way.",
+      "description": "Clear skies and familiar faces. Expect a steady stream of neighbors dropping by.",
+      "icon": "sun",
+      "weight": 5,
+      "demandMultiplier": 1,
+      "extraCostCents": 0
+    },
+    {
+      "id": "rainy-morning",
+      "title": "Rain on the window. A quieter morning.",
+      "description": "Fewer people are walking the neighborhood today. A smaller order could mean less waste.",
+      "icon": "rain",
+      "weight": 3,
+      "demandMultiplier": 0.72,
+      "extraCostCents": 0
+    },
+    {
+      "id": "farmers-market",
+      "title": "The market is coming to your street.",
+      "description": "The neighborhood farmers’ market brings a busy day. Extra stock and another pair of hands might help.",
+      "icon": "sparkles",
+      "weight": 2,
+      "demandMultiplier": 1.4,
+      "extraCostCents": 0
+    },
+    {
+      "id": "gray-afternoon",
+      "title": "An ordinary day can still be a good one.",
+      "description": "Cloudy skies, unhurried conversations. Demand is a little below normal.",
+      "icon": "cloud",
+      "weight": 3,
+      "demandMultiplier": 0.9,
+      "extraCostCents": 0
+    },
+    {
+      "id": "machine-repair",
+      "title": "The espresso machine needs a little love.",
+      "description": "A technician can keep you open, but the visit costs $65. Foot traffic is slightly lower during repairs.",
+      "icon": "tool",
+      "weight": 1,
+      "demandMultiplier": 0.9,
+      "extraCostCents": 6500
+    }
+  ]
+}

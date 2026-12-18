@@ -1,0 +1,18 @@
+name: Something is not behaving
+description: Report a reproducible gameplay, engine, or accessibility problem.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Include the challenge seed, day, prices, stock, staffing, browser, and device. An exported run helps; remove anything you do not want public.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Screenshots or additional context

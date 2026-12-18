@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "flower-stall",
+  "title": "A Week in Bloom",
+  "description": "A small flower stall demonstrates that the market engine is not coupled to coffee, product names, or US dollars. This is an engine example, not a second playable web scenario yet.",
+  "currency": "GBP",
+  "durationDays": 7,
+  "startingCashCents": 80000,
+  "startingReputation": 50,
+  "dailyRentCents": 2000,
+  "staffWageCents": 4000,
+  "capacityPerStaff": 40,
+  "defaultStaff": 1,
+  "maxStaff": 3,
+  "demandVariance": 0.1,
+  "products": [
+    {
+      "id": "bouquet",
+      "name": "Seasonal bouquet",
+      "unitCostCents": 250,
+      "basePriceCents": 850,
+      "minPriceCents": 400,
+      "maxPriceCents": 1600,
+      "baseDemand": 20,
+      "elasticity": 1.2,
+      "defaultStock": 24
+    },
+    {
+      "id": "posy",
+      "name": "Little posy",
+      "unitCostCents": 100,
+      "basePriceCents": 400,
+      "minPriceCents": 200,
+      "maxPriceCents": 800,
+      "baseDemand": 15,
+      "elasticity": 1.1,
+      "defaultStock": 18
+    }
+  ],
+  "events": [
+    {
+      "id": "market-morning",
+      "title": "The square is waking up.",
+      "description": "A normal market morning with a few new faces.",
+      "icon": "sun",
+      "weight": 4,
+      "demandMultiplier": 1,
+      "extraCostCents": 0
+    },
+    {
+      "id": "celebration",
+      "title": "There’s something to celebrate.",
+      "description": "A local celebration brings more people looking for flowers.",
+      "icon": "sparkles",
+      "weight": 1,
+      "demandMultiplier": 1.35,
+      "extraCostCents": 0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: Pitch a scenario
+description: Propose a focused, testable new what-if story.
+labels: [enhancement, scenario]
+body:
+  - type: input
+    attributes:
+      label: Working title
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The decisions and trade-offs
+      description: Who is the player? What resources are limited? What does a turn look like? Explain what a player can learn.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Smallest playable version
+      description: Does the existing market engine fit? What would need a new model or view? Include a sample day and expected result.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Contribution scope
+      description: What can you help implement? Data, simulation, writing, design, tests, accessibility, or documentation.
