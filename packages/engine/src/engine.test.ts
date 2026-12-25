@@ -93,6 +93,49 @@ describe('market simulation', () => {
     expect(report.revenueCents).toBe(2300);
   });
 
+  it.each([
+    // Tea, cake, apple. Demand is 10, 5, 5 at the default prices.
+    {
+      name: 'awards the two extra places to apple and cake (3 + 9/17, 12/17, 1 + 13/17)',
+      capacity: 6,
+      cakeStock: 2,
+      sold: [3, 1, 2],
+    },
+    {
+      name: 'breaks the 1.5 tie in definition order, cake before apple (3, 1.5, 1.5)',
+      capacity: 6,
+      cakeStock: 7,
+      sold: [3, 2, 1],
+    },
+    {
+      name: 'shares capacity only among stocked products (5⅓, 0, 2⅔)',
+      capacity: 8,
+      cakeStock: 0,
+      sold: [5, 0, 3],
+    },
+    {
+      name: 'leaves five places unused when demand is only twenty',
+      capacity: 25,
+      cakeStock: 7,
+      sold: [10, 5, 5],
+    },
+  ])('with three products, $name', ({ capacity, cakeStock, sold }) => {
+    const scenario = fixture();
+    scenario.capacityPerStaff = capacity;
+    scenario.products.push({ ...scenario.products[1], id: 'apple', name: 'Apple' });
+    const decision = defaultDecision(scenario);
+    decision.products.cake.stock = cakeStock;
+    const report = advanceDay(scenario, createRun(scenario, 'three-products'), decision).history[0];
+
+    expect(report.products.map((product) => product.demand)).toEqual([10, 5, 5]);
+    expect(report.products.map((product) => product.sold)).toEqual(sold);
+    expect(report.totalSold).toBe(Math.min(capacity, 20));
+    for (const product of report.products) {
+      expect(product.sold).toBeLessThanOrEqual(product.demand);
+      expect(product.sold).toBeLessThanOrEqual(product.stock);
+    }
+  });
+
   it('uses prices and stock in the actual outcome, not only the interface', () => {
     const scenario = fixture();
     const before = createRun(scenario, 'prices');
