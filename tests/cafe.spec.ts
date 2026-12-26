@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.beforeEach(({ page }) => {
@@ -202,6 +202,63 @@ test('browsers without cross-tab save coordination keep play available without c
   await expect(page.getByRole('heading', { name: 'Day 1, in the books.' })).toBeVisible();
   await expect(page.getByText(/Progress cannot be saved/)).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('openscenario:save:v1'))).toBeNull();
+});
+
+test('a keyboard-only café day restores focus after Escape and focuses the report', async ({
+  page,
+}) => {
+  const tabTo = async (target: Locator, key: 'Tab' | 'Shift+Tab' = 'Tab') => {
+    const focused = target.and(page.locator(':focus'));
+    // Bound the search if a control drops out of the tab order.
+    for (let i = 0; i < 20 && !(await focused.count()); i++) await page.keyboard.press(key);
+    await expect(target).toBeFocused();
+  };
+  const expectVisibleFocus = async (target: Locator) => {
+    await expect(target).toBeFocused();
+    await expect(target).toBeVisible();
+    await expect(target).toBeInViewport({ ratio: 1 });
+    await expect(target).not.toHaveCSS('outline-style', 'none');
+  };
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./?seed=keyboard-day');
+  const skip = page.getByRole('link', { name: 'Skip to your café' });
+  await expect(skip).toBeAttached();
+  await page.keyboard.press('Tab');
+  await expectVisibleFocus(skip);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#cafe$/);
+  await page.keyboard.press('Tab');
+  const cafe = page.getByRole('region', { name: 'Welcome to the neighborhood.' });
+  await expect(cafe.locator(':focus-visible')).toBeInViewport();
+
+  const stock = cafe.getByRole('spinbutton', { name: 'House coffee stock' });
+  await tabTo(stock);
+  const order = String(Number(await stock.inputValue()) + 1);
+  await page.keyboard.press('ArrowUp');
+  await expect(stock).toHaveValue(order);
+
+  for (const [button, title] of [
+    ['Understand the little details', 'A little room to figure things out.'],
+    ['New run', 'A fresh start?'],
+  ]) {
+    const invoker = cafe.getByRole('button', { name: button, exact: true });
+    await tabTo(invoker, 'Shift+Tab');
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog', { name: title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator(':focus-visible')).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expectVisibleFocus(invoker);
+    await expect(stock).toHaveValue(order);
+    await expect(cafe.getByText('keyboard-day', { exact: true })).toBeVisible();
+  }
+
+  await tabTo(cafe.getByRole('button', { name: 'Open day 1', exact: true }));
+  await page.keyboard.press('Enter');
+  await expect(cafe.getByRole('heading', { name: 'Day 1, in the books.' })).toBeFocused();
+  await expect(cafe.getByRole('row', { name: /House coffee/ })).toContainText(`/ ${order}`);
 });
 
 test('planning and reports pass automated accessibility checks without mobile overflow', async ({
