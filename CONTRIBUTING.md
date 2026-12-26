@@ -66,6 +66,15 @@ For UI changes, also use the keyboard without a mouse, try a narrow viewport and
 
 For dependency changes, commit the lockfile and run `npm run licenses:generate`. Keep all registry URLs public and do not commit credentials, private data, generated build/test reports, or `node_modules`.
 
+### Manual keyboard and screen-reader checklist
+
+Try a fresh café at desktop and narrow widths, first with just the keyboard and then with a screen reader. Use Tab and Shift+Tab to follow the focus ring.
+
+- [ ] Press Tab to reveal **Skip to your café**. Press Enter and check that the next Tab lands inside the café.
+- [ ] Increase **House coffee stock** with Arrow Up. Check that you hear the field name and updated value.
+- [ ] Work backwards to **Understand the little details**, then **New run**. Open each with Enter. Check that the dialog title is announced and focus stays inside as you tab. Press Escape and verify focus returns to the opener with the same order and challenge.
+- [ ] Activate **Open for business** (announced as **Open day 1**). Check that focus moves to **Day 1, in the books.** and the heading is announced. Confirm the coffee row shows your order.
+
 ## Review and community
 
 Describe the user-visible result, link the issue, and state what you tested. Include screenshots for visual changes. Explain compatibility implications rather than burying them in implementation details.
